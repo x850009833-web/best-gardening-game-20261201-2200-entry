@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>四季菜园 · Four-Season Garden</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <!-- Top bar: title, day, coins, goal -->
+  <header id="topbar">
+    <div class="brand">🌱 四季菜园 <span class="brand-en">Four-Season Garden</span></div>
+    <div class="stat" id="dayStat">第 1 天 · 春季</div>
+    <div class="stat" id="weatherStat">☀️ 晴天</div>
+    <div class="stat coins">🪙 <span id="coins">40</span> 金币</div>
+    <div class="stat goal">目标 500 金币 · <span id="goalPct">8%</span></div>
+  </header>
+
+  <!-- Season calendar: 4 seasons x 7 days, today highlighted -->
+  <section id="calendar" aria-label="季节日历">
+    <div class="cal-title">📅 季节日历 <span id="calHint">当季作物生长 +50%，售价 +50%</span></div>
+    <div id="calGrid"></div>
+    <div id="seasonBonus"></div>
+  </section>
+
+  <div id="middle">
+    <!-- Garden beds canvas -->
+    <main id="gardenWrap">
+      <canvas id="garden" width="880" height="600"></canvas>
+      <div id="hint">点击地块使用当前工具 · 方向键移动光标 · 空格使用工具 · 1-4 切换工具 · E 结束一天 · R 灌满水壶 · S 卖出全部收获</div>
+    </main>
+
+    <!-- Sidebar: tools, seeds, harvest -->
+    <aside id="side">
+      <section class="panel" id="toolsPanel">
+        <h2>🧰 工具 <span class="keys">按 1–4 切换</span></h2>
+        <div id="toolList"></div>
+        <div id="canMeter"><div id="canFill"></div><span id="canLabel">水壶 10 / 10</span></div>
+        <button id="refillBtn">💧 去水井灌满水壶 (R)</button>
+      </section>
+
+      <section class="panel" id="seedsPanel">
+        <h2>🌰 种子库存 <span class="keys">点选后种到地里</span></h2>
+        <div id="seedList"></div>
+      </section>
+
+      <section class="panel" id="harvestPanel">
+        <h2>🧺 收获篮 <span class="keys">按 S 全部卖出</span></h2>
+        <div id="harvestList"></div>
+        <button id="sellBtn">💰 卖出全部收获 (S)</button>
+      </section>
+
+      <section class="panel" id="logPanel">
+        <h2>📜 菜园日志</h2>
+        <ul id="log"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <footer id="toolbar">
+    <button id="endDayBtn">🌙 结束这一天 (E)</button>
+    <span id="statusLine">春天适合种生菜和草莓——当季作物长得更快，卖得更贵。</span>
+  </footer>
+</div>
+
+<div id="dayModal" class="hidden">
+  <div class="modal-card">
+    <h2 id="modalTitle"></h2>
+    <p id="modalBody"></p>
+    <button id="modalBtn">继续</button>
+  </div>
+</div>
+
+<script src="src/crops.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/state.js"></script>
+<script src="src/demo.js"></script>
+<script src="src/render.js"></script>
+<script src="src/input.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
